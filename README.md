@@ -3,7 +3,7 @@
 Ask a business question in plain English and get a chart, a one-line takeaway and the SQL behind it.
 Built for non-technical stakeholders, with the SQL tucked away for analysts to check.
 
-> **Screenshots:** _add `screenshots/overview.png` and `screenshots/ask.png`_
+> **Screenshots:** ![Market overview](screenshots/overview.png) and ![Ask the analyst](screenshots/ask.png)
 
 ## Live demo mode
 The hosted version runs **without any API key**. The Market overview works fully, and in the Ask tab the six example questions show saved answers (real results, with the SQL an AI wrote). Typing your own question is switched on only when a `GEMINI_API_KEY` is set, as in the local setup below.
