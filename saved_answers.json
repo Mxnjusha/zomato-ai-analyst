@@ -1,0 +1,468 @@
+{
+ "How many restaurants are in each country?": {
+  "sql": "SELECT c.country, COUNT(*) AS total_restaurants\nFROM restaurants r JOIN countries c ON r.country_code = c.country_code\nGROUP BY c.country ORDER BY total_restaurants DESC, c.country ASC LIMIT 50",
+  "columns": [
+   "country",
+   "total_restaurants"
+  ],
+  "rows": [
+   [
+    "India",
+    8652
+   ],
+   [
+    "United States",
+    434
+   ],
+   [
+    "United Kingdom",
+    80
+   ],
+   [
+    "Brazil",
+    60
+   ],
+   [
+    "South Africa",
+    60
+   ],
+   [
+    "UAE",
+    60
+   ],
+   [
+    "New Zealand",
+    40
+   ],
+   [
+    "Turkey",
+    34
+   ],
+   [
+    "Australia",
+    24
+   ],
+   [
+    "Phillipines",
+    22
+   ],
+   [
+    "Indonesia",
+    21
+   ],
+   [
+    "Qatar",
+    20
+   ],
+   [
+    "Singapore",
+    20
+   ],
+   [
+    "Sri Lanka",
+    20
+   ],
+   [
+    "Canada",
+    4
+   ]
+  ],
+  "summary": "India has by far the most restaurants with 8,652, followed by the United States (434) and the United Kingdom (80). Canada has the fewest with 4."
+ },
+ "Which 10 cities in India have the best average rating?": {
+  "sql": "SELECT r.city, ROUND(AVG(r.aggregate_rating), 2) AS avg_rating\nFROM restaurants r JOIN countries c ON r.country_code = c.country_code\nWHERE c.country = 'India' AND r.aggregate_rating > 0\nGROUP BY r.city HAVING COUNT(*) >= 15\nORDER BY avg_rating DESC, r.city ASC LIMIT 10",
+  "columns": [
+   "city",
+   "avg_rating"
+  ],
+  "rows": [
+   [
+    "Bangalore",
+    4.38
+   ],
+   [
+    "Hyderabad",
+    4.34
+   ],
+   [
+    "Chennai",
+    4.31
+   ],
+   [
+    "Goa",
+    4.25
+   ],
+   [
+    "Kolkata",
+    4.25
+   ],
+   [
+    "Pune",
+    4.22
+   ],
+   [
+    "Lucknow",
+    4.2
+   ],
+   [
+    "Guwahati",
+    4.19
+   ],
+   [
+    "Ahmedabad",
+    4.16
+   ],
+   [
+    "Coimbatore",
+    4.13
+   ]
+  ],
+  "summary": "Among Indian cities with at least 15 rated restaurants, Bangalore has the highest average rating (4.38), followed by Hyderabad (4.34) and Chennai (4.31)."
+ },
+ "What are the top 5 cuisines by number of restaurants in Bangalore?": {
+  "sql": "SELECT rc.cuisine AS cuisine, COUNT(DISTINCT r.restaurant_id) AS total_restaurants\nFROM restaurants r JOIN restaurant_cuisines rc ON r.restaurant_id = rc.restaurant_id\nWHERE r.city = 'Bangalore'\nGROUP BY rc.cuisine ORDER BY total_restaurants DESC, cuisine ASC LIMIT 5",
+  "columns": [
+   "cuisine",
+   "total_restaurants"
+  ],
+  "rows": [
+   [
+    "Italian",
+    8
+   ],
+   [
+    "North Indian",
+    8
+   ],
+   [
+    "Cafe",
+    6
+   ],
+   [
+    "Continental",
+    6
+   ],
+   [
+    "American",
+    4
+   ]
+  ],
+  "summary": "Italian and North Indian tie for first in Bangalore with 8 restaurants each, followed by Cafe and Continental with 6 each. American is fifth with 4, tied with Pizza."
+ },
+ "Which restaurants in India have more than 3000 votes?": {
+  "sql": "SELECT r.restaurant_name, r.city, r.votes\nFROM restaurants r JOIN countries c ON r.country_code = c.country_code\nWHERE c.country = 'India' AND r.votes > 3000\nORDER BY r.votes DESC, r.restaurant_name ASC LIMIT 50",
+  "columns": [
+   "restaurant_name",
+   "city",
+   "votes"
+  ],
+  "rows": [
+   [
+    "Toit",
+    "Bangalore",
+    10934
+   ],
+   [
+    "Truffles",
+    "Bangalore",
+    9667
+   ],
+   [
+    "Hauz Khas Social",
+    "New Delhi",
+    7931
+   ],
+   [
+    "Peter Cat",
+    "Kolkata",
+    7574
+   ],
+   [
+    "AB's - Absolute Barbecues",
+    "Bangalore",
+    6907
+   ],
+   [
+    "Barbeque Nation",
+    "Kolkata",
+    5966
+   ],
+   [
+    "Big Brewsky",
+    "Bangalore",
+    5705
+   ],
+   [
+    "AB's - Absolute Barbecues",
+    "Hyderabad",
+    5434
+   ],
+   [
+    "The Black Pearl",
+    "Bangalore",
+    5385
+   ],
+   [
+    "BarBQ",
+    "Kolkata",
+    5288
+   ],
+   [
+    "Saravana Bhavan",
+    "New Delhi",
+    5172
+   ],
+   [
+    "Joey's Pizza",
+    "Mumbai",
+    5145
+   ],
+   [
+    "Big Chill",
+    "New Delhi",
+    4986
+   ],
+   [
+    "Warehouse Cafe",
+    "New Delhi",
+    4914
+   ],
+   [
+    "Karim's",
+    "New Delhi",
+    4689
+   ],
+   [
+    "Mocambo",
+    "Kolkata",
+    4464
+   ],
+   [
+    "Farzi Cafe",
+    "Gurgaon",
+    4385
+   ],
+   [
+    "Gulati",
+    "New Delhi",
+    4373
+   ],
+   [
+    "Ricos",
+    "New Delhi",
+    4085
+   ],
+   [
+    "Big Yellow Door",
+    "New Delhi",
+    3986
+   ],
+   [
+    "Barbeque Nation",
+    "Chennai",
+    3848
+   ],
+   [
+    "Out Of The Box",
+    "New Delhi",
+    3697
+   ],
+   [
+    "Wenger's",
+    "New Delhi",
+    3591
+   ],
+   [
+    "Downtown - Diners & Living Beer Cafe",
+    "Gurgaon",
+    3569
+   ],
+   [
+    "Glen's Bakehouse",
+    "Bangalore",
+    3533
+   ],
+   [
+    "Rajinder Da Dhaba",
+    "New Delhi",
+    3530
+   ],
+   [
+    "The All American Diner",
+    "New Delhi",
+    3495
+   ],
+   [
+    "The Vault Cafe",
+    "New Delhi",
+    3413
+   ],
+   [
+    "Exotica",
+    "Hyderabad",
+    3374
+   ],
+   [
+    "SpiceKlub",
+    "Mumbai",
+    3370
+   ],
+   [
+    "Big Yellow Door",
+    "New Delhi",
+    3311
+   ],
+   [
+    "Mirchi And Mime",
+    "Mumbai",
+    3244
+   ],
+   [
+    "Cha Bar",
+    "New Delhi",
+    3206
+   ],
+   [
+    "Barbeque Nation",
+    "New Delhi",
+    3164
+   ],
+   [
+    "Andhra Bhavan",
+    "New Delhi",
+    3010
+   ],
+   [
+    "My Bar Headquarters",
+    "New Delhi",
+    3010
+   ],
+   [
+    "The Flying Saucer Cafe",
+    "New Delhi",
+    3002
+   ]
+  ],
+  "summary": "37 restaurants in India have more than 3,000 votes. Toit (Bangalore) leads with 10,934 votes, then Truffles (Bangalore) with 9,667 and Hauz Khas Social (New Delhi) with 7,931."
+ },
+ "What percentage of restaurants offer table booking in each country?": {
+  "sql": "SELECT c.country, ROUND(100.0 * SUM(r.has_table_booking = 'Yes') / COUNT(*), 1) AS pct_with_table_booking\nFROM restaurants r JOIN countries c ON r.country_code = c.country_code\nGROUP BY c.country ORDER BY pct_with_table_booking DESC, c.country ASC LIMIT 50",
+  "columns": [
+   "country",
+   "pct_with_table_booking"
+  ],
+  "rows": [
+   [
+    "Phillipines",
+    63.6
+   ],
+   [
+    "UAE",
+    30.0
+   ],
+   [
+    "United Kingdom",
+    15.0
+   ],
+   [
+    "India",
+    12.8
+   ],
+   [
+    "Qatar",
+    5.0
+   ],
+   [
+    "South Africa",
+    3.3
+   ],
+   [
+    "Australia",
+    0.0
+   ],
+   [
+    "Brazil",
+    0.0
+   ],
+   [
+    "Canada",
+    0.0
+   ],
+   [
+    "Indonesia",
+    0.0
+   ],
+   [
+    "New Zealand",
+    0.0
+   ],
+   [
+    "Singapore",
+    0.0
+   ],
+   [
+    "Sri Lanka",
+    0.0
+   ],
+   [
+    "Turkey",
+    0.0
+   ],
+   [
+    "United States",
+    0.0
+   ]
+  ],
+  "summary": "The Philippines leads with 63.6% of restaurants offering table booking, then the UAE (30.0%) and the United Kingdom (15.0%). India is at 12.8%, and 9 countries are at 0%."
+ },
+ "Which cuisine has the highest average rating in India?": {
+  "sql": "SELECT rc.cuisine AS cuisine, ROUND(AVG(r.aggregate_rating), 2) AS avg_rating\nFROM restaurants r\nJOIN countries c ON r.country_code = c.country_code\nJOIN restaurant_cuisines rc ON r.restaurant_id = rc.restaurant_id\nWHERE c.country = 'India' AND r.aggregate_rating > 0\nGROUP BY rc.cuisine HAVING COUNT(DISTINCT r.restaurant_id) >= 30\nORDER BY avg_rating DESC, cuisine ASC LIMIT 10",
+  "columns": [
+   "cuisine",
+   "avg_rating"
+  ],
+  "rows": [
+   [
+    "Mediterranean",
+    3.98
+   ],
+   [
+    "European",
+    3.91
+   ],
+   [
+    "Asian",
+    3.85
+   ],
+   [
+    "Mexican",
+    3.83
+   ],
+   [
+    "Seafood",
+    3.78
+   ],
+   [
+    "Italian",
+    3.71
+   ],
+   [
+    "Continental",
+    3.7
+   ],
+   [
+    "Thai",
+    3.69
+   ],
+   [
+    "Japanese",
+    3.66
+   ],
+   [
+    "Cafe",
+    3.63
+   ]
+  ],
+  "summary": "Among cuisines with 30 or more restaurants in India, Mediterranean has the highest average rating (3.98), ahead of European (3.91) and Asian (3.85)."
+ }
+}

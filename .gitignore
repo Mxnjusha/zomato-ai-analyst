@@ -16,4 +16,7 @@ venv/
 .DS_Store
 .vscode/
 
-printf '\n# Dataset files (download from Kaggle instead)\nzomato.csv\nCountry-Code.xlsx\nfile*.json\n' >> .gitignore
+# Dataset files (download from Kaggle instead)
+zomato.csv
+Country-Code.xlsx
+file*.json

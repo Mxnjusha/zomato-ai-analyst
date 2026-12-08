@@ -130,7 +130,8 @@ def summarize(question: str, df: pd.DataFrame) -> str | None:
     """One-sentence plain-English takeaway. Returns None on any failure (the dashboard just skips it)."""
     try:
         table = df.head(15).to_csv(index=False)
-        return _gemini_generate(SUMMARY_PROMPT, f"Question: {question}\n\nResult:\n{table}", 400) or None
+        note = f"The full result has {len(df)} rows; only the first {min(len(df), 15)} are shown below. Use {len(df)} if you state how many rows there are."
+        return _gemini_generate(SUMMARY_PROMPT, f"Question: {question}\n{note}\n\nResult:\n{table}", 400) or None
     except Exception:
         return None
 

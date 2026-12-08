@@ -1,0 +1,16 @@
+# Secrets: never commit your API key
+.env
+*.env
+.streamlit/secrets.toml
+
+# zomato.db is committed so the hosted demo works (rebuild it any time with setup_db.py)
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS / editors
+.DS_Store
+.vscode/

@@ -3,13 +3,21 @@ app.py - Zomato AI Analyst: a market-insights dashboard for non-technical stakeh
 Run with:  streamlit run app.py
 """
 import html
+import json
+import os
 import sqlite3
+from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
 from text_to_sql import DB_PATH, ask, summarize
+
+# Live mode needs a Gemini key. Without one (e.g. a public demo), the example questions
+# show saved answers and nothing calls any AI service.
+LIVE = bool(os.environ.get("GEMINI_API_KEY"))
+SAVED = json.loads(Path(__file__).with_name("saved_answers.json").read_text()) if Path(__file__).with_name("saved_answers.json").exists() else {}
 
 RED, DARK, GREY = "#E23744", "#1C1C1C", "#6B6B6B"
 st.set_page_config(page_title="Zomato Market Insights", page_icon="🍽️", layout="wide")
@@ -304,8 +312,14 @@ def show_answer(item: dict, key: str) -> None:
 
 
 def ask_tab():
-    st.markdown('<div class="hint">Type a business question in plain English. An AI turns it into a database query, a safety check makes sure it can only read data, and the answer comes back as a chart.</div>', unsafe_allow_html=True)
-    summaries = st.toggle("Write a plain-English takeaway for each answer", value=True)
+    if LIVE:
+        st.markdown('<div class="hint">Type a business question in plain English. An AI turns it into a database query, a safety check makes sure it can only read data, and the answer comes back as a chart.</div>', unsafe_allow_html=True)
+        summaries = st.toggle("Write a plain-English takeaway for each answer", value=True)
+    else:
+        st.info("**Demo mode.** These example questions show saved answers from the real data and the SQL an AI wrote for them. "
+                "Typing your own question needs an AI key, so it is switched off on this public page. "
+                "The code is on GitHub if you want to run it live.")
+        summaries = False
 
     st.markdown('<div class="section">Try one of these</div>', unsafe_allow_html=True)
     cols = st.columns(3)
@@ -315,18 +329,24 @@ def ask_tab():
     st.write("")
 
     st.session_state.setdefault("history", [])
-    typed = st.chat_input("Ask about restaurants, cities, cuisines, ratings...")
+    typed = st.chat_input("Ask about restaurants, cities, cuisines, ratings..." if LIVE else "Live questions are off in this demo. Click an example above.", disabled=not LIVE)
     question = typed or st.session_state.pop("pending", None)
     if question:
-        with st.spinner("Analysing..."):
-            result = ask(question)
-            summary = summarize(question, result["df"]) if summaries and result["df"] is not None and not result["df"].empty else None
+        if LIVE:
+            with st.spinner("Analysing..."):
+                result = ask(question)
+                summary = summarize(question, result["df"]) if summaries and result["df"] is not None and not result["df"].empty else None
+        else:
+            saved = SAVED.get(question)
+            result = {"sql": saved["sql"], "df": pd.DataFrame(saved["rows"], columns=saved["columns"]), "error": None} if saved else \
+                     {"sql": None, "df": None, "error": "No saved answer for that question."}
+            summary = saved["summary"] if saved else None
         st.session_state["history"].append({"q": question, "result": result, "summary": summary})
 
     history = st.session_state["history"]
     if not history:
         st.markdown('<div class="empty"><div class="big">🔎</div><b>Ask anything about the restaurant market</b><br>'
-                    "Pick an example above, or type your own question in the box at the bottom of the page.</div>", unsafe_allow_html=True)
+                    + ("Pick an example above, or type your own question in the box at the bottom of the page." if LIVE else "Pick one of the example questions above.")  + "</div>", unsafe_allow_html=True)
     for idx in reversed(range(len(history))):
         with st.chat_message("user", avatar="🧑‍💼"):
             st.write(history[idx]["q"])

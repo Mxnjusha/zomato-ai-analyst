@@ -3,7 +3,10 @@
 Ask a business question in plain English and get a chart, a one-line takeaway and the SQL behind it.
 Built for non-technical stakeholders, with the SQL tucked away for analysts to check.
 
-> **Screenshots:** ![Market overview](screenshots/overview.png) and ![Ask the analyst](screenshots/ask.png)
+> **Screenshots:** _add `screenshots/overview.png` and `screenshots/ask.png`_
+
+## Live demo mode
+The hosted version runs **without any API key**. The Market overview works fully, and in the Ask tab the six example questions show saved answers (real results, with the SQL an AI wrote). Typing your own question is switched on only when a `GEMINI_API_KEY` is set, as in the local setup below.
 
 ## What it does
 
@@ -45,7 +48,7 @@ question -> Gemini writes SQL -> safety check -> read-only SQLite -> chart + tak
 Python, SQLite, pandas, Streamlit, Plotly, Google Gemini API (`google-genai`)
 
 ## Run it yourself
-1. Download the Zomato restaurants dataset from Kaggle and put `zomato.csv` and `Country-Code.xlsx` in this folder. (https://www.kaggle.com/datasets/shrutimehta/zomato-restaurants-data)
+1. Download the Zomato restaurants dataset from Kaggle and put `zomato.csv` and `Country-Code.xlsx` in this folder. _(add the Kaggle link here)_
 2. Install and build the database:
    ```bash
    pip3 install -r requirements.txt
@@ -65,7 +68,8 @@ The free tier has rate limits. If you see a 429 error, wait a minute. The market
 |---|---|
 | `setup_db.py` | Builds `zomato.db` from the CSV and Excel files |
 | `text_to_sql.py` | Prompt, Gemini call, safety validator, read-only query runner |
-| `app.py` | Streamlit dashboard |
+| `app.py` | Streamlit dashboard (live mode with a key, saved-answers demo mode without) |
+| `saved_answers.json` | Saved results for the example questions, used in demo mode |
 | `test_safety.py` | Safety-layer tests |
 | `.streamlit/config.toml` | Theme colours |
 
