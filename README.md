@@ -1,5 +1,7 @@
 # Zomato Market Insights: an AI analytics assistant
 
+**Live demo:** https://zomato-ai-analyst.streamlit.app/
+
 Ask a business question in plain English and get a chart, a one-line takeaway and the SQL behind it.
 Built for non-technical stakeholders, with the SQL tucked away for analysts to check.
 
