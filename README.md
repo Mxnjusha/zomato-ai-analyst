@@ -3,7 +3,7 @@
 Ask a business question in plain English and get a chart, a one-line takeaway and the SQL behind it.
 Built for non-technical stakeholders, with the SQL tucked away for analysts to check.
 
-> **Screenshots:** _add `screenshots/overview.png` and `screenshots/ask.png`
+> **Screenshots:** ![Market overview](screenshots/overview.png) and ![Ask the analyst](screenshots/ask.png)
 
 ## What it does
 
