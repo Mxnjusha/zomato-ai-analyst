@@ -10,7 +10,10 @@ import time
 
 import pandas as pd
 
-DB_PATH = "zomato.db"
+from pathlib import Path
+
+# Absolute path next to this file, so it works wherever the app is launched from (e.g. Streamlit Cloud)
+DB_PATH = str(Path(__file__).resolve().parent / "zomato.db")
 # Gemini models are tried in order; if one fails or is rate-limited, the next is used.
 # If you get "not found", pick current Flash model names in Google AI Studio.
 GEMINI_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
